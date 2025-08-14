@@ -1,0 +1,288 @@
+import React from "react";
+
+export default function AutomationStudio() {
+  return (
+    <main className="min-h-screen bg-white text-slate-900">
+      {/* NAVBAR */}
+      <header className="sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-white/70 border-b border-slate-200">
+        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+          <a href="#home" className="font-bold text-xl tracking-tight">⚙️ AutoLab</a>
+          <nav className="hidden md:flex gap-6 text-sm">
+            <a href="#services" className="hover:text-blue-600">Services</a>
+            <a href="#process" className="hover:text-blue-600">Process</a>
+            <a href="#pricing" className="hover:text-blue-600">Pricing</a>
+            <a href="#work" className="hover:text-blue-600">Work</a>
+            <a href="#contact" className="hover:text-blue-600">Contact</a>
+          </nav>
+          <a href="#contact" className="rounded-xl bg-blue-600 text-white px-4 py-2 text-sm font-semibold shadow hover:bg-blue-700">Book a Free Call</a>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section id="home" className="relative overflow-hidden">
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-blue-50 via-white to-white" />
+        <div className="mx-auto max-w-6xl px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight">
+              Automate the busywork. <span className="text-blue-600">Scale what matters.</span>
+            </h1>
+            <p className="mt-4 text-slate-700 md:text-lg">
+              I design no‑code/low‑code workflows that save time and reduce errors. From inbox to invoice, let automation handle it — so you can focus on growth.
+            </p>
+            <ul className="mt-6 space-y-2 text-slate-700">
+              <li>✅ Zapier • Make • n8n • Airtable • Google Apps Script</li>
+              <li>✅ CRM & form integrations • AI assistants • video ops</li>
+              <li>✅ Fast turnaround (24–72h) • Clear documentation</li>
+            </ul>
+            <div className="mt-8 flex gap-3">
+              <a href="#contact" className="rounded-xl bg-blue-600 text-white px-5 py-3 font-semibold shadow hover:bg-blue-700">Get a Quote</a>
+              <a href="#work" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold hover:border-slate-400">See Examples</a>
+            </div>
+            <p className="mt-4 text-xs text-slate-500">Serving clients worldwide · English speaking</p>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+            <div className="rounded-xl border border-slate-200 p-4">
+              <div className="text-xs font-mono text-slate-500">/demo — Automation summary</div>
+              <ul className="mt-3 text-sm space-y-2">
+                <li className="flex items-start gap-2"><span className="mt-1">🧾</span> Auto‑create invoices from a form → send PDF by email</li>
+                <li className="flex items-start gap-2"><span className="mt-1">📬</span> Log new leads from Gmail into Airtable + Slack alert</li>
+                <li className="flex items-start gap-2"><span className="mt-1">🎬</span> Generate subtitles → translate → attach to YouTube</li>
+                <li className="flex items-start gap-2"><span className="mt-1">📊</span> Weekly KPI report from Sheets → Slack & email</li>
+              </ul>
+              <div className="mt-4 text-xs text-slate-500">All workflows delivered with diagrams + docs.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section id="services" className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="text-2xl md:text-3xl font-bold">Automation services</h2>
+        <p className="mt-2 text-slate-700 md:w-3/4">Pick what you need now. We can start small and grow. Everything is documented and easy to maintain.</p>
+
+        <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[
+            {
+              icon: "📩",
+              title: "Email & Docs",
+              desc: "Gmail triage, canned replies, Sheets/Docs generation, Drive workflows.",
+              bullets: ["Parse emails → Sheet row", "Create proposals & invoices from templates", "Calendar reminders & follow‑ups"],
+            },
+            {
+              icon: "👥",
+              title: "CRM & Leads",
+              desc: "Forms to Airtable/HubSpot/Notion, lead scoring, auto‑reply, Slack alerts.",
+              bullets: ["Typeform → Airtable → Slack", "HubSpot deal creation", "Auto follow‑up sequences"],
+            },
+            {
+              icon: "🎬",
+              title: "Content & Video",
+              desc: "Subtitles, translations, shorts clipping queue, scheduled uploads.",
+              bullets: ["Whisper captions + SRT", "ffmpeg short‑form pipeline", "YouTube upload automation"],
+            },
+            {
+              icon: "🤖",
+              title: "AI Assistants",
+              desc: "ChatGPT for summaries, replies, FAQ bots, data cleanup with guardrails.",
+              bullets: ["RSS → daily brief", "Email draft assistant", "Dataset cleanup & enrichment"],
+            },
+            {
+              icon: "📈",
+              title: "Data & Reporting",
+              desc: "KPIs from Sheets/DBs, scheduled dashboards, anomaly alerts to Slack.",
+              bullets: ["Weekly KPI digest", "Airtable → Looker Studio", "Error monitoring"],
+            },
+            {
+              icon: "🧩",
+              title: "Operations",
+              desc: "Order routing, inventory sync, billing, webhooks, custom APIs.",
+              bullets: ["Shopify ↔ Sheets", "Webhooks & retries", "PDF → structured data"],
+            },
+          ].map((s, i) => (
+            <div key={i} className="border border-slate-200 rounded-2xl p-5 hover:shadow-sm transition">
+              <div className="text-2xl">{s.icon}</div>
+              <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
+              <p className="mt-1 text-sm text-slate-700">{s.desc}</p>
+              <ul className="mt-3 text-sm list-disc pl-5 space-y-1 text-slate-700">
+                {s.bullets.map((b, j) => <li key={j}>{b}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section id="process" className="mx-auto max-w-6xl px-4 py-16 border-t border-slate-200">
+        <h2 className="text-2xl md:text-3xl font-bold">How we work</h2>
+        <div className="mt-8 grid md:grid-cols-4 gap-6">
+          {[
+            { n: "01", t: "Discovery", d: "15‑min call to map your process & goals." },
+            { n: "02", t: "Prototype", d: "Quick proof‑of‑concept to validate the flow." },
+            { n: "03", t: "Build", d: "Production setup with docs & error handling." },
+            { n: "04", t: "Care", d: "Optional monthly support & improvements." },
+          ].map((p, i) => (
+            <div key={i} className="rounded-2xl p-5 border border-slate-200">
+              <div className="text-xs font-mono text-slate-500">Step {p.n}</div>
+              <div className="mt-1 font-semibold">{p.t}</div>
+              <p className="mt-2 text-sm text-slate-700">{p.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PRICING */}
+      <section id="pricing" className="mx-auto max-w-6xl px-4 py-16 border-t border-slate-200">
+        <h2 className="text-2xl md:text-3xl font-bold">Simple pricing</h2>
+        <p className="mt-2 text-slate-700 md:w-3/4">Start small, see value fast. Fixed price for clear scope. Upgrades available anytime.</p>
+
+        <div className="mt-8 grid md:grid-cols-3 gap-6">
+          {[
+            {
+              name: "Starter",
+              price: "$249",
+              blurb: "One simple workflow (e.g., Gmail → Sheets → Slack).",
+              features: ["Up to 2 apps", "Basic error handling", "Video walkthrough"],
+              highlight: false,
+            },
+            {
+              name: "Standard",
+              price: "$1,200",
+              blurb: "End‑to‑end automation for a core process.",
+              features: ["Up to 5 apps", "Branching & conditions", "Documentation (PDF)", "2 weeks of support"],
+              highlight: true,
+            },
+            {
+              name: "Care Plan",
+              price: "$399/mo",
+              blurb: "We keep everything running and add improvements.",
+              features: ["Monitoring & fixes", "2 small requests/mo", "Priority chat"],
+              highlight: false,
+            },
+          ].map((p, i) => (
+            <div key={i} className={`rounded-2xl border p-6 ${p.highlight ? "border-blue-600 shadow" : "border-slate-200"}`}>
+              <div className="text-sm font-semibold">{p.name}</div>
+              <div className="mt-1 text-3xl font-extrabold">{p.price}</div>
+              <p className="mt-2 text-sm text-slate-700">{p.blurb}</p>
+              <ul className="mt-4 text-sm list-disc pl-5 space-y-1 text-slate-700">
+                {p.features.map((f, j) => <li key={j}>{f}</li>)}
+              </ul>
+              <a href="#contact" className={`mt-6 inline-block rounded-xl px-4 py-2 font-semibold ${p.highlight ? "bg-blue-600 text-white hover:bg-blue-700" : "border border-slate-300 hover:border-slate-400"}`}>Get started</a>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-xs text-slate-500">Custom pricing for complex stacks (Shopify, HubSpot, custom APIs). Ask on the call.</p>
+      </section>
+
+      {/* WORK */}
+      <section id="work" className="mx-auto max-w-6xl px-4 py-16 border-t border-slate-200">
+        <h2 className="text-2xl md:text-3xl font-bold">Example automations</h2>
+        <div className="mt-8 grid md:grid-cols-3 gap-6">
+          {[
+            {
+              title: "Lead inbox → Airtable → Slack",
+              gain: "No more missed inquiries; 2h/week saved",
+              stack: "Gmail, Airtable, Slack, Zapier",
+            },
+            {
+              title: "Invoice generator",
+              gain: "Create & email PDF in 1 click",
+              stack: "Google Forms, Sheets, Docs, Zapier",
+            },
+            {
+              title: "YouTube captions & translate",
+              gain: "Publish faster, reach more viewers",
+              stack: "Whisper API, SRT, YouTube API, n8n",
+            },
+          ].map((c, i) => (
+            <div key={i} className="rounded-2xl border border-slate-200 p-5">
+              <div className="text-sm font-semibold">{c.title}</div>
+              <p className="mt-2 text-sm text-slate-700">Impact: {c.gain}</p>
+              <p className="mt-1 text-xs text-slate-500">Stack: {c.stack}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="mx-auto max-w-6xl px-4 py-16 border-t border-slate-200">
+        <h2 className="text-2xl md:text-3xl font-bold">Tell me about your workflow</h2>
+        <p className="mt-2 text-slate-700 md:w-3/4">Share a bit about your process and tools. I’ll suggest a quick win and a plan. Prefer a call? Book a slot below.</p>
+
+        <div className="mt-8 grid md:grid-cols-2 gap-8">
+          {/* Lead form (static – connect to Tally/Formspree/Make) */}
+          <form className="rounded-2xl border border-slate-200 p-6 space-y-4 bg-white">
+            <div>
+              <label className="block text-sm font-medium">Name</label>
+              <input type="text" placeholder="Your name" className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium">Email</label>
+              <input type="email" placeholder="you@company.com" className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium">What do you want to automate?</label>
+              <textarea placeholder="e.g., Move new leads from Gmail to Airtable and alert Slack" rows={4} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium">Current tools</label>
+              <input type="text" placeholder="Zapier, Make, HubSpot, Shopify, Google Workspace…" className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-sm font-medium">Budget</label>
+                <select className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                  <option>Under $500</option>
+                  <option>$500–$1,500</option>
+                  <option>$1,500–$5,000</option>
+                  <option>$5,000+</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium">Timeline</label>
+                <select className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                  <option>ASAP</option>
+                  <option>1–2 weeks</option>
+                  <option>Within a month</option>
+                  <option>Just exploring</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" className="w-full rounded-xl bg-blue-600 text-white px-4 py-3 font-semibold shadow hover:bg-blue-700">Send inquiry</button>
+            <p className="text-xs text-slate-500">This sample form is static. Connect it to Formspree, Tally, or a Make/Zap to receive submissions.</p>
+          </form>
+
+          {/* Calendly/embed placeholder */}
+          <div className="rounded-2xl border border-slate-200 p-6 bg-white">
+            <div className="text-sm font-semibold">Prefer to talk?</div>
+            <p className="mt-2 text-sm text-slate-700">Book a free 15‑minute discovery call. I’ll map 1–2 automation ideas you can start this week.</p>
+            <div className="mt-4 aspect-video w-full rounded-xl border border-dashed grid place-items-center text-slate-500">Embed Calendly or Google Calendar booking widget</div>
+            <ul className="mt-4 text-sm list-disc pl-5 space-y-1 text-slate-700">
+              <li>Timezone‑friendly scheduling</li>
+              <li>Google Meet or Zoom</li>
+              <li>No obligation</li>
+            </ul>
+            <a href="#" className="mt-4 inline-block rounded-xl border border-slate-300 px-4 py-2 font-semibold hover:border-slate-400">Open booking page</a>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-slate-200">
+        <div className="mx-auto max-w-6xl px-4 py-10 text-sm text-slate-600">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <div className="font-semibold">⚙️ AutoLab</div>
+              <div className="text-xs text-slate-500">No‑code/low‑code automation studio</div>
+            </div>
+            <div className="flex gap-6">
+              <a href="#services" className="hover:text-blue-600">Services</a>
+              <a href="#work" className="hover:text-blue-600">Work</a>
+              <a href="#contact" className="hover:text-blue-600">Contact</a>
+            </div>
+          </div>
+          <div className="mt-6 text-xs text-slate-400">© {new Date().getFullYear()} AutoLab. All rights reserved.</div>
+        </div>
+      </footer>
+    </main>
+  );
+}
